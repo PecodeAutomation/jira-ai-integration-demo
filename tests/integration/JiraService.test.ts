@@ -30,14 +30,14 @@ describe("JiraService Integration", () => {
 
     mockAxios.onGet("/rest/api/3/issue/TEST-123").reply(200, mockIssue);
 
-    const result = await jiraService.getIssue("TEST-123");
+    const result = await jiraService.issues.getIssue("TEST-123");
     expect(result).toEqual(mockIssue);
   });
 
   it("should handle API errors gracefully", async () => {
     mockAxios.onGet("/rest/api/3/issue/TEST-123").reply(404, { error: "Not found" });
 
-    await expect(jiraService.getIssue("TEST-123")).rejects.toThrow();
+    await expect(jiraService.issues.getIssue("TEST-123")).rejects.toThrow();
   });
 
   it("should check for existing AI comments", async () => {
@@ -50,7 +50,7 @@ describe("JiraService Integration", () => {
 
     mockAxios.onGet("/rest/api/3/issue/TEST-123/comment").reply(200, mockComments);
 
-    const hasComment = await jiraService.hasExistingAIComment("TEST-123");
+    const hasComment = await jiraService.comments.hasExistingAIComment("TEST-123");
     expect(hasComment).toBe(true);
   });
 
@@ -64,7 +64,7 @@ describe("JiraService Integration", () => {
 
     mockAxios.onGet("/rest/api/3/issue/TEST-123/comment").reply(200, mockComments);
 
-    const hasComment = await jiraService.hasExistingAIComment("TEST-123");
+    const hasComment = await jiraService.comments.hasExistingAIComment("TEST-123");
     expect(hasComment).toBe(false);
   });
 });

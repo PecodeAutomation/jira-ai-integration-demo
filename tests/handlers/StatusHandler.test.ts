@@ -26,7 +26,7 @@ describe("StatusHandler", () => {
       },
     };
 
-    mockJiraService.hasExistingAIComment.mockResolvedValue(false);
+    jest.spyOn(mockJiraService.comments, "hasExistingAIComment").mockResolvedValue(true);
 
     const result = await StatusHandler.handle(reqBody);
 
@@ -65,7 +65,7 @@ describe("StatusHandler", () => {
       },
     };
 
-    mockJiraService.hasExistingAIComment.mockResolvedValue(true);
+    jest.spyOn(mockJiraService.comments, "hasExistingAIComment").mockResolvedValue(true);
 
     const result = await StatusHandler.handle(reqBody);
 

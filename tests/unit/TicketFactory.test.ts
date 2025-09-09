@@ -18,7 +18,7 @@ describe("IssueFactory", () => {
   });
 
   it("should create BugAnalysisTicket for bug issue type", async () => {
-    (mockJira.getIssue as jest.Mock).mockResolvedValue({
+    (mockJira.issues.getIssue as jest.Mock).mockResolvedValue({
       fields: {
         issuetype: { name: "Bug" },
       },
@@ -29,7 +29,7 @@ describe("IssueFactory", () => {
   });
 
   it("should create TaskChecklistTicket for task issue type", async () => {
-    (mockJira.getIssue as jest.Mock).mockResolvedValue({
+    (mockJira.issues.getIssue as jest.Mock).mockResolvedValue({
       fields: {
         issuetype: { name: "Task" },
       },
@@ -40,7 +40,7 @@ describe("IssueFactory", () => {
   });
 
   it("should create ComplexityAnalysisTicket for story issue type", async () => {
-    (mockJira.getIssue as jest.Mock).mockResolvedValue({
+    (mockJira.issues.getIssue as jest.Mock).mockResolvedValue({
       fields: {
         issuetype: { name: "Story" },
       },
@@ -51,7 +51,7 @@ describe("IssueFactory", () => {
   });
 
   it("should throw error for unsupported issue type", async () => {
-    (mockJira.getIssue as jest.Mock).mockResolvedValue({
+    (mockJira.issues.getIssue as jest.Mock).mockResolvedValue({
       fields: {
         issuetype: { name: "Epic" },
       },
@@ -63,7 +63,7 @@ describe("IssueFactory", () => {
   });
 
   it("should handle missing issuetype gracefully", async () => {
-    (mockJira.getIssue as jest.Mock).mockResolvedValue({
+    (mockJira.issues.getIssue as jest.Mock).mockResolvedValue({
       fields: {},
     });
 

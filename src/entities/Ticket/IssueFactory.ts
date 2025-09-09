@@ -20,7 +20,7 @@ export class IssueFactory {
     ai: OpenAIService,
     issueKey: string
   ): Promise<BaseTicket> {
-    const issueData = await jira.getIssue(issueKey);
+    const issueData = await jira.issues.getIssue(issueKey);
 
     if (!issueData.fields?.issuetype) {
       throw new Error(`Unexpected Jira response: issuetype is missing for ${issueKey}`);

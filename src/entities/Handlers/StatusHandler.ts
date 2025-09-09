@@ -26,7 +26,7 @@ export class StatusHandler {
       return { status: 400, message: "IssueKey is required" };
     }
 
-    const hasExistingComment = await jiraService.hasExistingAIComment(issueKey);
+    const hasExistingComment = await jiraService.comments.hasExistingAIComment(issueKey);
 
     if (hasExistingComment) {
       Logger.info(`Skipping AI comment for ${issueKey} - already exists`);

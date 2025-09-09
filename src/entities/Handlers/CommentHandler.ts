@@ -23,7 +23,7 @@ export class CommentHandler {
       return { status: 200, message: "Ignored: Not AI feedback" };
     }
 
-    const aiResponse = await jiraService.getLastAIComment(issue.key);
+    const aiResponse = await jiraService.comments.getLastAIComment(issue.key);
     const prompt = CommentAnalyzer.extractFeedback(aiResponse, comment.body);
 
     const improvedResponse = await openAIService.generateResponse(
@@ -31,7 +31,7 @@ export class CommentHandler {
       "Take the user's edits and update the answer, preserving the structure and content of the original response."
     );
 
-    await jiraService.addComment(
+    await jiraService.comments.addComment(
       issue.key,
       `**Updated version:**\n${improvedResponse}`
     );
